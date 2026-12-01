@@ -8,7 +8,7 @@ const CHECKOUT_URL =
   "https://myfreedomtracker.lemonsqueezy.com/checkout/buy/b5c94c88-7001-4b82-ab40-a8d8d448f067";
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
-const SAFE = /^[a-z0-9-]{1,40}$/;
+const SAFE = /^[a-z0-9_-]{1,40}$/;
 
 function cleanUtm(url) {
   const out = {};
