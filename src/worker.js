@@ -13,7 +13,10 @@ const SAFE = /^[a-z0-9_-]{1,40}$/;
 function cleanUtm(url) {
   const out = {};
   for (const k of UTM_KEYS) {
-    const v = (url.searchParams.get(k) || "").toLowerCase();
+    // YouTube descriptions often put a sentence period right after the link.
+    const v = (url.searchParams.get(k) || "")
+      .toLowerCase()
+      .replace(/[.,)!?]+$/, "");
     if (SAFE.test(v)) out[k] = v;
   }
   return out;

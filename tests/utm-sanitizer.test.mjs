@@ -72,4 +72,27 @@ for (const value of dropped) {
   assert.equal(got.location, CHECKOUT, value);
 }
 
+const trimmed = [
+  ["dot-check.", "dot-check"],
+  ["x_profile),", "x_profile"],
+  ["go_live_check?!", "go_live_check"],
+  ["a".repeat(40) + ".", "a".repeat(40)],
+];
+for (const [raw, want] of trimmed) {
+  const got = await buy(raw);
+  assert.equal(got.status, 302, raw);
+  assert.equal(got.campaign, want, raw);
+  assert.equal(got.recorded, want, raw);
+  assert.ok(got.location.startsWith(CHECKOUT), raw);
+}
+
+const stillDropped = ["...", "a.b", "a".repeat(41) + "."];
+for (const value of stillDropped) {
+  const got = await buy(value);
+  assert.equal(got.status, 302, value);
+  assert.equal(got.campaign, null, value);
+  assert.equal(got.recorded, "", value);
+  assert.equal(got.location, CHECKOUT, value);
+}
+
 console.log("utm sanitizer tests passed");
